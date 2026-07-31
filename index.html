@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таро с нуля за 7 дней — гайд Ангелины</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope','Segoe UI',sans-serif;color:#e9e4f2;line-height:1.65;overflow-x:hidden;
+ background:radial-gradient(1100px 700px at 85% -5%,#251b52 0%,transparent 60%),
+            radial-gradient(900px 650px at -10% 35%,#182445 0%,transparent 55%),
+            radial-gradient(700px 500px at 60% 115%,#2a1b3f 0%,transparent 60%),#0d0a1e}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d) ease-in-out var(--dl) infinite}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:.9}}
+.moon{position:absolute;top:7%;right:5%;width:110px;height:110px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fdf3d7,#e8c87a 55%,#b98d3f);
+ box-shadow:0 0 60px 18px rgba(232,200,122,.25),0 0 140px 60px rgba(232,200,122,.08);
+ animation:float 9s ease-in-out infinite;z-index:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#d9b36c,#f2d79b);z-index:100}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 24px}
+
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;max-width:1120px;margin:0 auto;padding:100px 24px 60px;z-index:1}
+.kicker{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:#d9b36c;border:1px solid rgba(217,179,108,.4);padding:8px 16px;border-radius:999px;margin-bottom:26px}
+h1{font-size:clamp(3.2rem,8vw,6.4rem);line-height:.95;font-weight:600}
+h1 em{font-style:italic;color:#f2d79b}
+.lead{color:#a49fc0;max-width:44ch;margin:26px 0 34px;font-size:1.05rem}
+.btn{display:inline-block;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:#0d0a1e;background:linear-gradient(135deg,#e8c87a,#d9b36c);padding:16px 32px;border-radius:999px;text-decoration:none;cursor:pointer;border:none;transition:transform .3s,box-shadow .3s;box-shadow:0 10px 30px rgba(217,179,108,.25)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(217,179,108,.4)}
+.btn.ghost{background:transparent;color:#d9b36c;border:1px solid rgba(217,179,108,.5);box-shadow:none}
+.btn.ghost:hover{background:rgba(217,179,108,.1)}
+.btn.tg{background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff;box-shadow:0 10px 30px rgba(42,171,238,.3)}
+.btn.tg:hover{box-shadow:0 16px 40px rgba(42,171,238,.45)}
+.hero-meta{margin-top:26px;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:#6f6a92}
+.fan{position:relative;height:520px}
+.fan-card{position:absolute;width:250px;height:400px;border-radius:16px;overflow:hidden;border:1px solid rgba(217,179,108,.35);box-shadow:0 30px 70px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fan-card img{width:100%;height:100%;object-fit:cover;display:block}
+.fc1{left:0;top:60px;transform:rotate(-11deg)}
+.fc2{left:50%;top:0;transform:translateX(-50%);z-index:2}
+.fc3{right:0;top:60px;transform:rotate(11deg)}
+.fan:hover .fc1{transform:rotate(-17deg) translate(-16px,6px)}
+.fan:hover .fc2{transform:translateX(-50%) translateY(-16px)}
+.fan:hover .fc3{transform:rotate(17deg) translate(16px,6px)}
+
+section{padding:80px 0;position:relative;z-index:1}
+.sec-head{margin-bottom:48px}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:600;line-height:1.05}
+h2 em{font-style:italic;color:#f2d79b}
+.sub{color:#a49fc0;max-width:62ch;margin-top:14px}
+
+.myths{display:flex;flex-direction:column;gap:18px}
+.myth{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;padding:28px 30px;border:1px solid rgba(217,179,108,.2);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));transition:border-color .3s,transform .3s}
+.myth:hover{border-color:rgba(217,179,108,.5);transform:translateX(6px)}
+.myth .tag{font-size:.7rem;letter-spacing:.3em;color:#b76e79;font-weight:700}
+.myth h3{font-size:1.5rem;color:#cfc9e2;text-decoration:line-through;text-decoration-color:rgba(183,110,121,.85);text-decoration-thickness:2px;margin-top:6px}
+.real{border-left:2px solid #d9b36c;padding-left:20px}
+.real b{color:#f2d79b}
+.real p{color:#a49fc0;font-size:.95rem;margin-top:6px}
+
+.reasons{display:flex;flex-direction:column;gap:6px}
+.reason{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:start;padding:26px 10px;border-bottom:1px solid rgba(217,179,108,.15);transition:background .3s,padding-left .3s}
+.reason:hover{background:rgba(217,179,108,.04);padding-left:22px}
+.reason .num{font-family:'Cormorant Garamond';font-size:3.4rem;color:#d9b36c;line-height:1;font-style:italic}
+.reason h3{font-size:1.6rem}
+.reason p{color:#a49fc0;margin-top:6px;max-width:62ch}
+
+.anat{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.big78{font-family:'Cormorant Garamond';font-size:clamp(6rem,14vw,11rem);line-height:1;color:#f2d79b;text-shadow:0 0 60px rgba(232,200,122,.3)}
+.big78 span{display:block;font-size:1rem;font-family:'Manrope';letter-spacing:.3em;text-transform:uppercase;color:#6f6a92;text-shadow:none;margin-top:8px}
+.anat-list{display:flex;flex-direction:column;gap:16px}
+.anat-item{display:flex;justify-content:space-between;gap:20px;padding:18px 22px;border:1px solid rgba(217,179,108,.2);border-radius:12px}
+.anat-item b{font-family:'Cormorant Garamond';font-size:1.4rem;color:#e9e4f2;white-space:nowrap}
+.anat-item span{color:#a49fc0;font-size:.9rem;text-align:right}
+.suits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.suit{padding:22px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s}
+.suit:hover{transform:translateY(-8px)}
+.suit .el{display:grid;place-items:center;height:54px;color:#e8c87a;transition:transform .4s ease}
+.suit .el svg{width:48px;height:48px;filter:drop-shadow(0 0 6px rgba(232,200,122,.25));transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+.suit:hover .el{transform:translateY(-3px)}
+.suit:hover .el svg{transform:scale(1.1) rotate(-2deg);filter:drop-shadow(0 0 13px rgba(232,200,122,.55))}
+.suit.fire:hover .el svg{filter:drop-shadow(0 0 13px rgba(224,138,78,.65))}
+.suit.water:hover .el svg{filter:drop-shadow(0 0 13px rgba(111,179,201,.65))}
+.suit.air:hover .el svg{filter:drop-shadow(0 0 13px rgba(201,212,232,.7))}
+.suit.earth:hover .el svg{filter:drop-shadow(0 0 13px rgba(143,191,122,.65))}
+.suit b{display:block;font-family:'Cormorant Garamond';font-size:1.4rem;margin:8px 0 4px}
+.suit span{font-size:.8rem;color:#a49fc0}
+.suit.fire:hover{border-color:#e08a4e;box-shadow:0 12px 30px rgba(224,138,78,.18)}
+.suit.water:hover{border-color:#6fb3c9;box-shadow:0 12px 30px rgba(111,179,201,.18)}
+.suit.air:hover{border-color:#c9d4e8;box-shadow:0 12px 30px rgba(201,212,232,.18)}
+.suit.earth:hover{border-color:#8fbf7a;box-shadow:0 12px 30px rgba(143,191,122,.18)}
+
+.suits-img{margin-top:40px;border-radius:18px;overflow:hidden;border:1px solid rgba(217,179,108,.3);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.suits-img img{width:100%;display:block}
+
+.gal-hint{color:#6f6a92;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;text-align:center;margin-top:6px}
+.gallery{display:flex;gap:18px;overflow-x:auto;padding:26px 24px 34px;scroll-snap-type:x mandatory;max-width:1168px;margin:0 auto;scrollbar-color:#d9b36c rgba(255,255,255,.05)}
+.gallery::-webkit-scrollbar{height:8px}
+.gallery::-webkit-scrollbar-thumb{background:#d9b36c;border-radius:8px}
+.minor-gal{margin-top:26px;padding-left:0;padding-right:0;max-width:none}
+.tarot{flex:0 0 200px;height:330px;scroll-snap-align:start;perspective:900px;cursor:pointer;transition:transform .4s}
+.tarot:hover{transform:translateY(-10px)}
+.t-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.tarot.on .t-in{transform:rotateY(180deg)}
+.tf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;border:1px solid rgba(217,179,108,.35);overflow:hidden}
+.t-front{background:radial-gradient(circle at 50% 0%,#241b52,#120e2c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.t-front::before{content:"\2726";position:absolute;top:12px;left:0;right:0;color:rgba(217,179,108,.6);font-size:.8rem}
+.t-front::after{content:"\2726";position:absolute;bottom:12px;left:0;right:0;color:rgba(217,179,108,.6);font-size:.8rem}
+.t-num{font-family:'Cormorant Garamond';font-size:2.4rem;color:#f2d79b;line-height:1}
+.t-sym{font-size:2.4rem}
+.t-name{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#e9e4f2}
+.t-back{transform:rotateY(180deg);background:linear-gradient(160deg,#1c1640,#131030);padding:18px 16px;display:flex;flex-direction:column;gap:6px;font-size:.78rem;color:#cfc9e2;overflow-y:auto}
+.t-back h4{font-family:'Cormorant Garamond';font-size:1.15rem;color:#f2d79b;letter-spacing:.04em}
+.t-back .lbl{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:#d9b36c;font-weight:700;margin-top:6px}
+.t-back p{color:#a49fc0;line-height:1.45}
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.tab{padding:12px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#a49fc0;font-family:'Manrope';font-weight:700;font-size:.8rem;letter-spacing:.08em;cursor:pointer;transition:all .3s}
+.tab.active{background:linear-gradient(135deg,#e8c87a,#d9b36c);color:#0d0a1e;border-color:transparent}
+.tab svg{width:16px;height:16px;vertical-align:-3px;margin-right:7px;color:#d9b36c;transition:color .3s,transform .3s}
+.tab:hover svg{transform:translateY(-1px) scale(1.1)}
+.tab.active svg{color:#0d0a1e}
+.tab span{vertical-align:middle}
+.panel{display:none;animation:fade .5s}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel .desc{border-left:3px solid var(--sc,#d9b36c);padding-left:22px}
+.panel .desc h3{font-size:1.8rem}
+.panel .desc p{color:#a49fc0;margin-top:10px;max-width:70ch}
+.ladder-title{margin:40px 0 16px;font-size:1.6rem}
+.ladder{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.rung{padding:12px 16px;border:1px solid rgba(255,255,255,.08);border-radius:10px;font-size:.82rem;color:#a49fc0;transition:border-color .3s}
+.rung:hover{border-color:rgba(217,179,108,.4)}
+.rung b{color:#f2d79b;font-family:'Cormorant Garamond';font-size:1.1rem;display:block}
+.court{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.court div{padding:18px 14px;border:1px dashed rgba(217,179,108,.35);border-radius:12px;text-align:center;font-size:.8rem;color:#a49fc0;transition:background .3s}
+.court div:hover{background:rgba(217,179,108,.06)}
+.court b{display:block;font-family:'Cormorant Garamond';font-size:1.25rem;color:#e9e4f2;margin-bottom:4px}
+
+.steps{display:flex;flex-direction:column;margin-top:20px}
+.step{display:grid;grid-template-columns:70px 1fr;gap:22px;padding:22px 0;position:relative}
+.step::before{content:"";position:absolute;left:34px;top:74px;bottom:-12px;width:1px;background:linear-gradient(180deg,rgba(217,179,108,.5),transparent)}
+.step:last-child::before{display:none}
+.s-num{width:52px;height:52px;border-radius:50%;border:1px solid rgba(217,179,108,.6);display:grid;place-items:center;font-family:'Cormorant Garamond';font-size:1.5rem;color:#f2d79b;background:#161233;position:relative;z-index:1}
+.step h3{font-size:1.45rem}
+.step p{color:#a49fc0;max-width:62ch;margin-top:4px}
+
+.acc{border:1px solid rgba(217,179,108,.2);border-radius:12px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.02)}
+.acc summary{list-style:none;cursor:pointer;padding:20px 24px;font-family:'Cormorant Garamond';font-size:1.35rem;display:flex;justify-content:space-between;align-items:center;transition:background .3s}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover{background:rgba(217,179,108,.05)}
+.acc summary::after{content:"+";color:#d9b36c;font-size:1.6rem;transition:transform .3s;font-family:'Manrope';font-weight:400}
+.acc[open] summary::after{transform:rotate(45deg)}
+.acc p{padding:0 24px 22px;color:#a49fc0}
+
+.spreads{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.spread{border:1px solid rgba(217,179,108,.2);border-radius:16px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:transform .3s,border-color .3s}
+.spread:hover{transform:translateY(-8px);border-color:rgba(217,179,108,.5)}
+.spread h3{font-size:1.6rem}
+.mini-row{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.mini{width:46px;height:72px;border:1px dashed rgba(217,179,108,.6);border-radius:7px;display:grid;place-items:center;font-family:'Cormorant Garamond';color:#f2d79b;font-size:1.1rem;transition:all .3s}
+.spread:hover .mini{background:rgba(217,179,108,.12)}
+.spread ol{margin-top:12px;padding-left:18px;color:#a49fc0;font-size:.85rem}
+.spread li{margin-bottom:6px}
+
+.day{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center}
+.day-card{width:250px;height:400px;perspective:1000px;cursor:pointer}
+.d-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.d-front{background:#120e2c;border-radius:14px;overflow:hidden;border:1px solid rgba(217,179,108,.35);position:absolute;inset:0}
+.d-front img{width:100%;height:100%;object-fit:cover;display:block}
+.day-card.shuffle .d-in{animation:shuf .7s ease}
+@keyframes shuf{0%{transform:rotate(0) translateX(0)}25%{transform:rotate(-6deg) translateX(-14px)}50%{transform:rotate(5deg) translateX(12px)}75%{transform:rotate(-3deg) translateX(-8px)}100%{transform:rotate(0)}}
+#dayDate{color:#d9b36c;letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+#dayName{font-family:'Cormorant Garamond';font-size:2.6rem;color:#f2d79b;margin:8px 0}
+#dayText{color:#a49fc0}
+#dayText .lbl{display:block;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:#d9b36c;font-weight:700;margin-top:12px}
+
+.cta{border:1px solid rgba(217,179,108,.4);border-radius:22px;padding:60px 50px;background:radial-gradient(600px 300px at 80% 0%,rgba(217,179,108,.12),transparent),linear-gradient(180deg,#1b1640,#120e2c);display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.cta p{color:#a49fc0;margin-top:16px;max-width:52ch}
+.cta-links{display:flex;flex-direction:column;gap:14px;align-items:center}
+.cta-links .btn{width:100%;text-align:center}
+.cta-links a.link{color:#a49fc0;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .3s}
+.cta-links a.link:hover{color:#f2d79b}
+.cta-links a.link svg{width:18px;height:18px;color:#d9b36c}
+
+footer{padding:50px 0 60px;color:#6f6a92;font-size:.8rem;text-align:center;position:relative;z-index:1}
+footer a{color:#d9b36c;text-decoration:none;transition:color .3s}
+footer a:hover{color:#f2d79b}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.reveal.on{opacity:1;transform:none}
+
+.t-front.rw{background:#0c0a1c;padding:0}
+.t-front.rw img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04) saturate(1.05)}
+.t-front.rw::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,179,108,.85);border-radius:9px;box-shadow:inset 0 0 0 3px #0c0a1c, inset 0 0 22px rgba(0,0,0,.55);pointer-events:none;z-index:3}
+.t-front.rw::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(115deg,transparent 38%,rgba(255,244,210,.32) 50%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none;z-index:4}
+.tarot:hover .t-front.rw::after{transform:translateX(120%)}
+.tarot:hover .t-front.rw{box-shadow:0 0 0 1px rgba(217,179,108,.5),0 18px 40px rgba(0,0,0,.6)}
+.t-front.rw .rw-cap{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:9px 8px 8px;text-align:center;background:linear-gradient(0deg,rgba(8,6,20,.92),rgba(8,6,20,.55) 70%,transparent);font-family:'Cormorant Garamond',serif}
+.t-front.rw .rw-cap b{display:block;color:#f2d79b;font-size:1rem;letter-spacing:.03em;line-height:1.1}
+.t-front.rw .rw-cap span{font-family:'Manrope',sans-serif;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:#cfc9e2}
+.d-front.rw{background:#0c0a1c}
+.d-front.rw img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04) saturate(1.05)}
+.d-front.rw::before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,179,108,.9);border-radius:11px;box-shadow:inset 0 0 0 4px #0c0a1c, inset 0 0 30px rgba(0,0,0,.5);pointer-events:none;z-index:3}
+
+@media(max-width:920px){
+ .hero{grid-template-columns:1fr;min-height:auto;padding-top:120px;text-align:center}
+ .lead{margin-left:auto;margin-right:auto}
+ .fan{height:380px;transform:scale(.78);transform-origin:top center;margin-top:10px}
+ .myth{grid-template-columns:1fr}
+ .anat{grid-template-columns:1fr;gap:30px}
+ .spreads{grid-template-columns:1fr}
+ .day{grid-template-columns:1fr;justify-items:center;text-align:center;gap:34px}
+ .cta{grid-template-columns:1fr;text-align:center}
+ .suits{grid-template-columns:repeat(2,1fr)}
+ .court{grid-template-columns:repeat(2,1fr)}
+ .moon{width:72px;height:72px}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="moon"></div>
+  <div>
+    <span class="kicker">&#10022; Гайд для начинающих &#10022;</span>
+    <h1>Таро с&nbsp;нуля <em>за&nbsp;7&nbsp;дней</em></h1>
+    <p class="lead">Не учебник и не «магия». Это карта местности: от первой колоды до уверенных раскладов — без зарядов, танцев с бубном и зубрёжки.</p>
+    <a class="btn" href="#start">Начать путь</a>&nbsp;
+    <a class="btn ghost" href="#kartadnya">Карта дня &#10022;</a>
+    <div class="hero-meta">78 карт &middot; 22 ступени &middot; 4 стихии</div>
+  </div>
+  <div class="fan">
+    <div class="fan-card fc1"><img src="back.jpg" alt="Рубашка колоды"></div>
+    <div class="fan-card fc2"><img src="cover.jpg" alt="Обложка гайда"></div>
+    <div class="fan-card fc3"><img src="back.jpg" alt="Рубашка колоды"></div>
+  </div>
+</header>
+
+<section id="start"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Знакомство</span><h2>Привет! Я — <em>Ангелина</em></h2></div>
+  <div class="reveal" style="max-width:72ch;color:#a49fc0;font-size:1.05rem">
+    <p>Я не потомственная ведьма и не гадалка с хрустальным шаром. Таро для меня — рабочий инструмент самопознания, который однажды вошёл в мою жизнь и остался в ней навсегда.</p>
+    <p style="margin-top:14px">Этот гайд — не замена глубокому обучению. Но он даст главное: систему, практику и уверенность, что карты — это не страшно. Забирай, читай, пробуй. А если захочешь глубже — жду тебя на своих курсах.</p>
+  </div>
+</div></section>
+
+<section id="mify"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Шаг 0</span><h2>Сначала — <em>разбираем мифы</em></h2><p class="sub">Половина пути — убрать из головы то, что мешает.</p></div>
+  <div class="myths">
+    <div class="myth reveal"><div><span class="tag">МИФ 01</span><h3>«Таро — это магия и привороты»</h3></div><div class="real"><b>Карты не управляют реальностью.</b><p>Они подсвечивают то, что ты уже знаешь, но боишься признать. Это зеркала, а не приговоры.</p></div></div>
+    <div class="myth reveal"><div><span class="tag">МИФ 02</span><h3>«Нужен особый дар»</h3></div><div class="real"><b>Нужна практика.</b><p>Как с любым языком: сначала алфавит, потом слова, потом предложения. Дар тут ни при чём.</p></div></div>
+    <div class="myth reveal"><div><span class="tag">МИФ 03</span><h3>«Колоду надо заряжать при луне»</h3></div><div class="real"><b>Тебе нужны колода и 15 минут тишины.</b><p>Всё. Никаких шёлковых мешочков и заговоров — знания только в голове и в развитой интуиции.</p></div></div>
+    <div class="myth reveal"><div><span class="tag">МИФ 04</span><h3>«Таро предсказывает судьбу на годы вперёд»</h3></div><div class="real"><b>Карты показывают тенденции, а не приговор.</b><p>Они подсвечивают, куда ты движешься сейчас и что можно поменять. Будущее не высечено в камне — оно лепится из сегодняшних решений.</p></div></div>
+  </div>
+</div></section>
+
+<section id="zachem"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Мотивация</span><h2>Зачем тебе <em>Таро</em></h2><p class="sub">Не «узнать будущее». А вот зачем:</p></div>
+  <div class="reasons">
+    <div class="reason reveal"><div class="num">01</div><div><h3>Услышать себя</h3><p>Когда в голове каша из чужих мнений, карта даёт фокус и возвращает к собственному голосу.</p></div></div>
+    <div class="reason reveal"><div class="num">02</div><div><h3>Увидеть слепые зоны</h3><p>То, что ты не замечаешь в себе и ситуации, карта покажет без жалости и прикрас.</p></div></div>
+    <div class="reason reveal"><div class="num">03</div><div><h3>Принять решение</h3><p>Вопрос не «что будет?», а «что я на самом деле чувствую по этому поводу?» — и ответ приходит.</p></div></div>
+    <div class="reason reveal"><div class="num">04</div><div><h3>Отследить динамику</h3><p>Расклад сегодня и расклад через месяц — два снимка одного процесса. Так видно, работает ли твоё решение.</p></div></div>
+  </div>
+</div></section>
+
+<section id="koloda"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Устройство</span><h2>Анатомия <em>колоды</em></h2></div>
+  <div class="anat">
+    <div class="big78 reveal">78<span>карт в классической колоде</span></div>
+    <div class="anat-list">
+      <div class="anat-item reveal"><b>22 &middot; Старшие</b><span>«Скелет» системы: большие жизненные темы — от рождения до мудрости.</span></div>
+      <div class="anat-item reveal"><b>56 &middot; Младшие</b><span>«Живая ткань»: повседневные ситуации в четырёх мастях, от Туза до Короля.</span></div>
+    </div>
+  </div>
+  <div class="suits">
+    <div class="suit fire reveal"><div class="el"></div><b>Жезлы</b><span>Огонь &middot; действие, амбиции, страсть</span></div>
+    <div class="suit water reveal"><div class="el"></div><b>Кубки</b><span>Вода &middot; чувства, отношения, эмпатия</span></div>
+    <div class="suit air reveal"><div class="el"></div><b>Мечи</b><span>Воздух &middot; мысли, решения, конфликты</span></div>
+    <div class="suit earth reveal"><div class="el"></div><b>Пентакли</b><span>Земля &middot; деньги, работа, тело</span></div>
+  </div>
+</div></section>
+
+<section id="vybor"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Покупка</span><h2>Как выбрать <em>первую колоду</em></h2></div>
+  <div class="reveal" style="max-width:72ch;color:#a49fc0">
+    <p style="font-family:'Cormorant Garamond';font-size:1.7rem;color:#e9e4f2">Правило одно: она должна тебе <em style="color:#f2d79b">нравиться</em>.</p>
+    <p style="margin-top:14px">Не «правильная», не «модная», не «которую посоветовали» — а та, на которую смотришь и хочешь взять в руки. Классика для старта — Таро Райдера-Уэйта. Знаешь базу — знаешь всё. Для запоминания значений карт и понимания их смысла эта колода подходит больше остальных.</p>
+    <p style="margin-top:14px">Совет: не покупай пять колод сразу. Одна колода → три месяца практики. Потом можно расширяться.</p>
+  </div>
+</div></section>
+
+<section id="stupeni"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Старшие Арканы</span><h2>22 ступени: <em>путь героя</em></h2><p class="sub">Старшие Арканы — не случайные картинки, а последовательность: герой проходит путь от Шута до Мира. Кликни по карте — перевернётся и покажет значение.</p></div>
+</div>
+<div class="gallery reveal" id="gallery"></div>
+<div class="wrap"><p class="gal-hint">&larr; листай &middot; кликай по карте &rarr;</p></div>
+</section>
+
+<section id="mladshie"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Младшие Арканы</span><h2>Четыре стихии <em>твоей жизни</em></h2><p class="sub">Не зубри 56 значений. Пойми логику: масть = сфера, номер = этап, фигурная карта = человек или роль. Переключай масти и листай ленты — клик по карте раскроет якорь и значение.</p></div>
+
+  <div class="suits-img reveal"><img src="suits.jpg" alt="Четыре масти Таро: жезл, кубок, меч, пентакль"></div>
+
+  <div class="tabs reveal">
+    <button class="tab active" data-p="p-wands">Жезлы</button>
+    <button class="tab" data-p="p-cups">Кубки</button>
+    <button class="tab" data-p="p-swords">Мечи</button>
+    <button class="tab" data-p="p-pent">Пентакли</button>
+  </div>
+
+  <div class="panel active" id="p-wands" style="--sc:#e08a4e">
+    <div class="desc"><h3 class="serif" style="color:#e08a4e">Жезлы &middot; Огонь</h3><p>Сфера «Я хочу / Я делаю». Инициатива, творчество, конкуренция, путешествия, страсть. Когда в раскладе много Жезлов — человек в энергии, в действии, в амбициях.</p></div>
+    <div class="gallery minor-gal" id="gal-w"></div>
+  </div>
+  <div class="panel" id="p-cups" style="--sc:#6fb3c9">
+    <div class="desc"><h3 class="serif" style="color:#6fb3c9">Кубки &middot; Вода</h3><p>Сфера «Я чувствую / Я люблю». Эмоции, отношения, эмпатия, интуиция. Много Кубков — история про чувства, привязанности и внутренний мир.</p></div>
+    <div class="gallery minor-gal" id="gal-c"></div>
+  </div>
+  <div class="panel" id="p-swords" style="--sc:#c9d4e8">
+    <div class="desc"><h3 class="serif" style="color:#c9d4e8">Мечи &middot; Воздух</h3><p>Сфера «Я думаю / Я решаю». Логика, конфликты, правда, коммуникация. Мечи режут — они про ясность, но и про боль от неё.</p></div>
+    <div class="gallery minor-gal" id="gal-s"></div>
+  </div>
+  <div class="panel" id="p-pent" style="--sc:#8fbf7a">
+    <div class="desc"><h3 class="serif" style="color:#8fbf7a">Пентакли &middot; Земля</h3><p>Сфера «Я имею / Я строю». Деньги, тело, работа, стабильность, результат. Пентакли — про то, что можно потрогать.</p></div>
+    <div class="gallery minor-gal" id="gal-p"></div>
+  </div>
+
+  <h3 class="ladder-title serif reveal">Лестница номеров <em>(одна для всех мастей)</em></h3>
+  <div class="ladder reveal">
+    <div class="rung"><b>Туз</b>потенциал, шанс, начало</div>
+    <div class="rung"><b>2</b>баланс, выбор, партнёрство</div>
+    <div class="rung"><b>3</b>рост, развитие, команда</div>
+    <div class="rung"><b>4</b>стабильность, фундамент, пауза</div>
+    <div class="rung"><b>5</b>конфликт, потеря, кризис</div>
+    <div class="rung"><b>6</b>гармония, помощь, обмен</div>
+    <div class="rung"><b>7</b>оценка, терпение, стратегия</div>
+    <div class="rung"><b>8</b>движение, мастерство, сила</div>
+    <div class="rung"><b>9</b>итог, удовлетворение, мудрость</div>
+    <div class="rung"><b>10</b>завершение, избыток, конец цикла</div>
+  </div>
+
+  <h3 class="ladder-title serif reveal">Фигурные карты <em>= роли</em></h3>
+  <div class="court reveal">
+    <div><b>Паж</b>ученик, новость, начало пути</div>
+    <div><b>Рыцарь</b>действие, движение, миссия</div>
+    <div><b>Королева</b>зрелость, принятие, забота</div>
+    <div><b>Король</b>власть, контроль, авторитет</div>
+  </div>
+</div></section>
+
+<section id="algoritm"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Практика</span><h2>Алгоритм <em>чтения карт</em></h2><p class="sub">Значения — половина дела. Читать — отдельный навык. Вот схема из восьми шагов.</p></div>
+  <div class="steps">
+    <div class="step reveal"><div class="s-num">1</div><div><h3>Вопрос</h3><p>Не «что будет?», а конкретика: «Что мне мешает в отношениях?», «Какое решение по работе сейчас вернее?».</p></div></div>
+    <div class="step reveal"><div class="s-num">2</div><div><h3>Состояние</h3><p>Три глубоких вдоха, телефон в сторону. Ты не гадаешь — ты разговариваешь с собой.</p></div></div>
+    <div class="step reveal"><div class="s-num">3</div><div><h3>Карта</h3><p>Не думай. Рука сама знает, какую вытянуть.</p></div></div>
+    <div class="step reveal"><div class="s-num">4</div><div><h3>Первая реакция</h3><p>Запиши первое слово, которое пришло в голову — до того, как откроешь справочник.</p></div></div>
+    <div class="step reveal"><div class="s-num">5</div><div><h3>Детали</h3><p>Кто куда смотрит? Какие цвета? Что на заднем плане? Сюжет карты — половина смысла.</p></div></div>
+    <div class="step reveal"><div class="s-num">6</div><div><h3>Значение</h3><p>Сверься со справочником. Совпало с первой реакцией — отлично. Нет — доверяй себе больше.</p></div></div>
+    <div class="step reveal"><div class="s-num">7</div><div><h3>Привязка</h3><p>Как это значение ложится именно на твой вопрос — не абстрактно, а по-настоящему.</p></div></div>
+    <div class="step reveal"><div class="s-num">8</div><div><h3>Запись</h3><p>Дневник: дата, вопрос, карта, трактовка. Через месяц перечитаешь — удивишься.</p></div></div>
+  </div>
+</div></section>
+
+<section id="oshibki"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Грабли</span><h2>5 ошибок <em>новичка</em></h2></div>
+  <details class="acc reveal"><summary>Зубрёжка значений</summary><p>Не учи наизусть — понимай логику. Если знаешь стихию масти и номер, значение выведешь сама.</p></details>
+  <details class="acc reveal"><summary>Расклад на 10 карт в первый день</summary><p>Начни с одной карты, максимум с трёх. Сложные схемы — когда уверенно читаешь простые.</p></details>
+  <details class="acc reveal"><summary>Гадать в панике</summary><p>«Он не пишет, что делать?!» — в таком состоянии ты увидишь в карте свой страх, а не ответ. Сначала успокойся.</p></details>
+  <details class="acc reveal"><summary>Перетягивать карту</summary><p>Не понравился ответ — тянем ещё раз. Нет. Один вопрос = один ответ. Не устраивает — работай с тем, что выпало.</p></details>
+  <details class="acc reveal"><summary>Ждать мистического озарения</summary><p>Его не будет. Будет тихое «а, ну да, я же это знала». Это и есть интуиция.</p></details>
+</div></section>
+
+<section id="rasklady"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Схемы</span><h2>Расклады <em>для старта</em></h2></div>
+  <div class="spreads">
+    <div class="spread reveal"><h3>«Три точки»</h3><div class="mini-row"><div class="mini">1</div><div class="mini">2</div><div class="mini">3</div></div><ol><li>Где я сейчас?</li><li>Что мешает?</li><li>Что поможет?</li></ol></div>
+    <div class="spread reveal"><h3>«Зеркало»</h3><div class="mini-row"><div class="mini">1</div><div class="mini">2</div><div class="mini">3</div></div><ol><li>Как я вижу себя?</li><li>Как меня видят другие?</li><li>Кто я на самом деле?</li></ol></div>
+    <div class="spread reveal"><h3>«Решение»</h3><div class="mini-row"><div class="mini">1</div><div class="mini">2</div><div class="mini">3</div><div class="mini">4</div><div class="mini">5</div></div><ol><li>Вариант А — суть</li><li>Вариант А — итог</li><li>Вариант Б — суть</li><li>Вариант Б — итог</li><li>Что я не вижу?</li></ol></div>
+  </div>
+</div></section>
+
+<section id="kartadnya"><div class="wrap">
+  <div class="sec-head reveal"><span class="kicker">Привычка на каждый день</span><h2>Карта <em>дня</em></h2><p class="sub">Самая простая и самая мощная практика: утром вытяни, вечером сверься. За 78 дней проживёшь всю колоду. Попробуй прямо сейчас — кликни по колоде или по кнопке (тасуется вся колода из 78 карт).</p></div>
+  <div class="day reveal">
+    <div class="day-card" id="dayCard"><div class="d-in">
+      <div class="d-front"><img src="back.jpg" alt="Рубашка колоды"></div>
+    </div></div>
+    <div class="day-info">
+      <div id="dayPlaceholder"><p style="color:#a49fc0">Рубашкой вверх — так колода «молчит», пока ты не задашь вопрос.<br><br><b style="color:#f2d79b">Формат записи в дневник:</b><br>дата → карта → первое слово → вопрос дня → вечером: что совпало.</p></div>
+      <div id="dayMeaning" style="display:none">
+        <div id="dayDate"></div>
+        <div id="dayName"></div>
+        <div id="dayText"></div>
+      </div>
+      <button class="btn" id="drawBtn" style="margin-top:26px">&#10022; Вытянуть карту дня</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="dalee"><div class="wrap">
+  <div class="cta reveal">
+    <div>
+      <span class="kicker">Что дальше</span>
+      <h2 style="margin-top:18px">Гайд указал направление.<br><em>Если хочешь пойти дальше со мной</em></h2>
+      <p><b style="color:#f2d79b">Полный курс Таро</b> — углублённая практика вместе со мной: 4 недели мы практикуем расклады, живые разборы и обратная связь от меня. А если пока хочешь практиковать сама — гайд остаётся с тобой. Возвращайся.</p>
+    </div>
+    <div class="cta-links">
+      <a class="btn tg" href="https://t.me/angelina_honey" target="_blank">&#10148; Написать в Telegram</a>
+      <a class="link" href="https://youtube.com/@angelinaahoney?si=ZKfr_TCZE0VLpQQB" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        YouTube канал
+      </a>
+      <a class="link" href="https://t.me/+BbV96AhmB5Q2ZTAy" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        Telegram канал
+      </a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">&#10022; Ангелина &middot; <a href="https://t.me/+BbV96AhmB5Q2ZTAy" target="_blank">Telegram канал</a> &middot; <a href="https://youtube.com/@angelinaahoney?si=ZKfr_TCZE0VLpQQB" target="_blank">YouTube</a> &middot; сделано с любовью к картам &#10022;<br><span style="font-size:.7rem">Помни: лучшая колода — та, что у тебя в руках.</span></div></footer>
+
+<script>
+const MAJOR=[
+ {n:"0",  s:"🃏", name:"Шут",        img:"m00.jpg", u:"Чистый лист, доверие миру, прыжок в неизвестное без карты в руках."},
+ {n:"I",  s:"🔮", name:"Маг",        img:"m01.jpg", u:"Все ресурсы уже на столе: воля, навык, фокус. Время действовать."},
+ {n:"II", s:"🌙", name:"Жрица",      img:"m02.jpg", u:"Тишина, в которой слышен внутренний голос. Знание, которое не произносят вслух."},
+ {n:"III",s:"🌸", name:"Императрица",img:"m03.jpg", u:"Изобилие, забота, телесность, творчество без усилия."},
+ {n:"IV", s:"🏛️", name:"Император",  img:"m04.jpg", u:"Структура, граница, ответственность. Твёрдая рука, которая держит форму."},
+ {n:"V",  s:"🗝️", name:"Иерофант",   img:"m05.jpg", u:"Традиция, наставник, передача знания. Путь через проверенное."},
+ {n:"VI", s:"💞", name:"Влюблённые", img:"m06.jpg", u:"Выбор по сердцу, союз противоположностей, честность с собой."},
+ {n:"VII",s:"", name:"Колесница",  img:"m07.jpg", u:"Собрать вожжи в кулак и ехать. Прорыв волей и дисциплиной."},
+ {n:"VIII",s:"🦁",name:"Сила",       img:"m08.jpg", u:"Мягкая власть над своим зверем. Терпение сильнее нажима."},
+ {n:"IX", s:"", name:"Отшельник",  img:"m09.jpg", u:"Уход вглубь за своим светом. Мудрость, которая приходит в тишине."},
+ {n:"X",  s:"🎡", name:"Колесо",     img:"m10.jpg", u:"Цикл поворачивается. Умение быть в потоке, а не против него."},
+ {n:"XI", s:"⚖️", name:"Правосудие", img:"m11.jpg", u:"Честный взгляд без скидок. Баланс «брать и давать», цена выбора."},
+ {n:"XII",s:"🙃", name:"Повешенный", img:"m12.jpg", u:"Пауза, которая переворачивает картину. Отпустить контроль, чтобы увидеть."},
+ {n:"XIII",s:"🦴",name:"Смерть",     img:"m13.jpg", u:"Конец этапа, без которого не начнётся новый. Трансформация, а не катастрофа."},
+ {n:"XIV",s:"⏳", name:"Умеренность",img:"m14.jpg", u:"Мера и синтез. Алхимия терпения: смешать и подождать."},
+ {n:"XV", s:"⛓️", name:"Дьявол",     img:"m15.jpg", u:"Тень и привязанность. То, что держит цепью, пока ты не увидишь замок."},
+ {n:"XVI",s:"🌩️", name:"Башня",      img:"m16.jpg", u:"Молния по иллюзии. Больно, но расчищает место под правду."},
+ {n:"XVII",s:"⭐",name:"Звезда",     img:"m17.jpg", u:"Надежда после бури, исцеление, тихая вера в своё место."},
+ {n:"XVIII",s:"🌜",name:"Луна",      img:"m18.jpg", u:"Подсознание, сны, туман. Идти, когда дороги не видно, на ощупь."},
+ {n:"XIX",s:"️", name:"Солнце",     img:"m19.jpg", u:"Ясность, радость, витальность. Момент, когда всё просто хорошо."},
+ {n:"XX", s:"", name:"Суд",        img:"m20.jpg", u:"Пробуждение и зов. Подвести черту, простить, подняться."},
+ {n:"XXI",s:"", name:"Мир",        img:"m21.jpg", u:"Целостность, завершение круга, выход на новый уровень."}
+];
+
+const MINOR=[
+ {s:"w",n:"01",kw:"Искра",name:"Туз Жезлов",u:"Вдохновение, новый порыв, страсть к делу, шанс."},
+ {s:"w",n:"02",kw:"Выбор",name:"2 Жезлов",u:"Планирование, оценка путей, решение в твоих руках."},
+ {s:"w",n:"03",kw:"Рост",name:"3 Жезлов",u:"Расширение, первые плоды, дальние перспективы."},
+ {s:"w",n:"04",kw:"Опора",name:"4 Жезлов",u:"Стабильность, дом, праздник, чувство безопасности."},
+ {s:"w",n:"05",kw:"Соперничество",name:"5 Жезлов",u:"Конкуренция, спор, столкновение идей и амбиций."},
+ {s:"w",n:"06",kw:"Победа",name:"6 Жезлов",u:"Триумф, признание, уверенное движение вперёд."},
+ {s:"w",n:"07",kw:"Защита",name:"7 Жезлов",u:"Отстаивание своего, вызов, стойкость под давлением."},
+ {s:"w",n:"08",kw:"Скорость",name:"8 Жезлов",u:"Быстрое движение, перемены, решимость, вести."},
+ {s:"w",n:"09",kw:"Стойкость",name:"9 Жезлов",u:"Упорство, опыт, готовность к последнему рывку."},
+ {s:"w",n:"10",kw:"Бремя",name:"10 Жезлов",u:"Перегруз, ноша, ответственность, финишная прямая."},
+ {s:"w",n:"11",kw:"Страсть",name:"Паж Жезлов",u:"Весть, энтузиазм, новый интерес, живая искра."},
+ {s:"w",n:"12",kw:"Порыв",name:"Рыцарь Жезлов",u:"Действие, азарт, приключение, харизма."},
+ {s:"w",n:"13",kw:"Обаяние",name:"Королева Жезлов",u:"Уверенность, тепло, лидерство, творческая сила."},
+ {s:"w",n:"14",kw:"Вождь",name:"Король Жезлов",u:"Зрелость, стратегия, предприимчивость, честь."},
+ {s:"c",n:"01",kw:"Эмоции",name:"Туз Кубков",u:"Новая любовь, радость, открытое сердце."},
+ {s:"c",n:"02",kw:"Союз",name:"2 Кубков",u:"Взаимность, партнёрство, притяжение двух."},
+ {s:"c",n:"03",kw:"Радость",name:"3 Кубков",u:"Дружба, праздник, тёплое сообщество."},
+ {s:"c",n:"04",kw:"Пресыщение",name:"4 Кубков",u:"Апатия, упущенный дар, тяжёлые раздумья."},
+ {s:"c",n:"05",kw:"Сожаление",name:"5 Кубков",u:"Утрата, печаль, фокус на том, что пролито."},
+ {s:"c",n:"06",kw:"Невинность",name:"6 Кубков",u:"Ностальгия, тепло, подарок из прошлого."},
+ {s:"c",n:"07",kw:"Иллюзии",name:"7 Кубков",u:"Выбор, мечты, соблазны, воздушные замки."},
+ {s:"c",n:"08",kw:"Уход",name:"8 Кубков",u:"Уход от старого, поиск смысла, смелость."},
+ {s:"c",n:"09",kw:"Удовлетворение",name:"9 Кубков",u:"Исполнение желания, довольство, комфорт."},
+ {s:"c",n:"10",kw:"Семья",name:"10 Кубков",u:"Счастье, гармония, полнота, тёплый род."},
+ {s:"c",n:"11",kw:"Мечтатель",name:"Паж Кубков",u:"Весть о чувствах, романтика, творческий порыв."},
+ {s:"c",n:"12",kw:"Романтик",name:"Рыцарь Кубков",u:"Предложение, идеализм, порыв сердца."},
+ {s:"c",n:"13",kw:"Чуткость",name:"Королева Кубков",u:"Эмпатия, интуиция, забота, мягкая сила."},
+ {s:"c",n:"14",kw:"Мудрость сердца",name:"Король Кубков",u:"Эмоциональная зрелость, щедрость, контроль чувств."},
+ {s:"s",n:"01",kw:"Разум",name:"Туз Мечей",u:"Ясность, прорыв, правда, новая идея."},
+ {s:"s",n:"02",kw:"Тупик",name:"2 Мечей",u:"Трудный выбор, закрытость, вынужденная пауза."},
+ {s:"s",n:"03",kw:"Боль",name:"3 Мечей",u:"Сердечная рана, горе, горькое разочарование."},
+ {s:"s",n:"04",kw:"Покой",name:"4 Мечей",u:"Отдых, восстановление, целительная пауза."},
+ {s:"s",n:"05",kw:"Ссора",name:"5 Мечей",u:"Конфликт, поражение, пиррова победа."},
+ {s:"s",n:"06",kw:"Переход",name:"6 Мечей",u:"Путь к лучшему, перемена места, облегчение."},
+ {s:"s",n:"07",kw:"Обман",name:"7 Мечей",u:"Хитрость, скрытность, краденое решение."},
+ {s:"s",n:"08",kw:"Оковы",name:"8 Мечей",u:"Ловушка мыслей, страх, самоограничение."},
+ {s:"s",n:"09",kw:"Тревога",name:"9 Мечей",u:"Кошмары, вина, накручивание себя до предела."},
+ {s:"s",n:"10",kw:"Удар",name:"10 Мечей",u:"Болезненный финал, дно, конец тяжёлого цикла."},
+ {s:"s",n:"11",kw:"Наблюдатель",name:"Паж Мечей",u:"Любознательность, острый ум, весть."},
+ {s:"s",n:"12",kw:"Натиск",name:"Рыцарь Мечей",u:"Стремительность, прямота, решимость."},
+ {s:"s",n:"13",kw:"Прямота",name:"Королева Мечей",u:"Ясность ума, честность, независимость."},
+ {s:"s",n:"14",kw:"Авторитет ума",name:"Король Мечей",u:"Логика, справедливость, холодная стратегия."},
+ {s:"p",n:"01",kw:"Шанс",name:"Туз Пентаклей",u:"Новый доход, шанс, процветание, подарок."},
+ {s:"p",n:"02",kw:"Баланс",name:"2 Пентаклей",u:"Жонглирование делами, гибкость, адаптация."},
+ {s:"p",n:"03",kw:"Мастерство",name:"3 Пентаклей",u:"Командная работа, навык, признание труда."},
+ {s:"p",n:"04",kw:"Контроль",name:"4 Пентаклей",u:"Стабильность, накопление, чувство безопасности."},
+ {s:"p",n:"05",kw:"Нехватка",name:"5 Пентаклей",u:"Трудные времена, потеря, кризис опоры."},
+ {s:"p",n:"06",kw:"Щедрость",name:"6 Пентаклей",u:"Помощь, обмен, справедливое распределение."},
+ {s:"p",n:"07",kw:"Терпение",name:"7 Пентаклей",u:"Оценка вложений, ожидание плодов, долгий труд."},
+ {s:"p",n:"08",kw:"Труд",name:"8 Пентаклей",u:"Мастерство, усердие, оттачивание навыка."},
+ {s:"p",n:"09",kw:"Изобилие",name:"9 Пентаклей",u:"Достаток, комфорт, уверенная самостоятельность."},
+ {s:"p",n:"10",kw:"Наследие",name:"10 Пентаклей",u:"Богатство, семья, устойчивость, итог пути."},
+ {s:"p",n:"11",kw:"Ученик",name:"Паж Пентаклей",u:"Новая учёба, шанс в делах, старание."},
+ {s:"p",n:"12",kw:"Трудолюбие",name:"Рыцарь Пентаклей",u:"Методичность, надёжность, движение к цели."},
+ {s:"p",n:"13",kw:"Хозяйка",name:"Королева Пентаклей",u:"Забота, достаток, уют, практичная мудрость."},
+ {s:"p",n:"14",kw:"Хозяин",name:"Король Пентаклей",u:"Успех, стабильность, щедрость, власть над делом."}
+];
+
+const ALL=MAJOR.concat(MINOR);
+
+const sc=document.getElementById('stars');
+for(let i=0;i<140;i++){
+  const s=document.createElement('span');s.className='star';
+  const z=Math.random()*2+1;
+  s.style.width=s.style.height=z+'px';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.setProperty('--d',(2+Math.random()*4)+'s');
+  s.style.setProperty('--dl',(Math.random()*5)+'s');
+  sc.appendChild(s);
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progress').style.width=p+'%';});
+
+function makeCard(c){
+  const d=document.createElement('div');d.className='tarot';
+  const src=c.img||(c.s+c.n+'.jpg');
+  const kw=c.kw?'<div class="lbl">Якорь</div><p style="color:#f2d79b;font-family:\'Cormorant Garamond\';font-size:1rem;margin:0">'+c.kw+'</p>':'';
+  d.innerHTML='<div class="t-in">'+
+    '<div class="tf t-front rw"><img src="'+src+'" alt="'+c.name+'">'+
+      '<div class="rw-cap"><span>'+c.n+'</span><b>'+c.name+'</b></div></div>'+
+    '<div class="tf t-back"><h4>'+c.name+'</h4>'+kw+'<div class="lbl">Значение</div><p>'+c.u+'</p></div>'+
+    '</div>';
+  d.addEventListener('click',()=>d.classList.toggle('on'));
+  return d;
+}
+
+const gal=document.getElementById('gallery');
+MAJOR.forEach(c=>gal.appendChild(makeCard(c)));
+
+['w','c','s','p'].forEach(suit=>{
+  const box=document.getElementById('gal-'+suit);
+  if(box) MINOR.filter(c=>c.s===suit).forEach(c=>box.appendChild(makeCard(c)));
+});
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.p).classList.add('active');
+}));
+
+const dc=document.getElementById('dayCard');
+const dFront=dc.querySelector('.d-front');
+let busy=false, drawn=false;
+function draw(){
+  if(busy) return;
+  if(drawn){
+    drawn=false;
+    dFront.classList.remove('rw');
+    dFront.innerHTML='<img src="back.jpg" alt="Рубашка колоды">';
+    document.getElementById('dayMeaning').style.display='none';
+    document.getElementById('dayPlaceholder').style.display='block';
+    return;
+  }
+  busy=true;
+  dc.classList.add('shuffle');
+  setTimeout(()=>{
+    dc.classList.remove('shuffle');
+    const c=ALL[Math.floor(Math.random()*ALL.length)];
+    const src=c.img||(c.s+c.n+'.jpg');
+    dFront.classList.add('rw');
+    dFront.innerHTML='<img src="'+src+'" alt="'+c.name+' — карта дня">';
+    document.getElementById('dayDate').innerHTML='Карта дня · '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    document.getElementById('dayName').textContent=(c.kw? c.name : c.n+' · '+c.name);
+    let txt='';
+    if(c.kw) txt+='<span class="lbl">Якорь</span><span style="color:#f2d79b;font-family:\'Cormorant Garamond\';font-size:1.2rem">'+c.kw+'</span>';
+    txt+='<span class="lbl">Значение</span>'+c.u;
+    document.getElementById('dayText').innerHTML=txt;
+    document.getElementById('dayPlaceholder').style.display='none';
+    document.getElementById('dayMeaning').style.display='block';
+    drawn=true; busy=false;
+  },700);
+}
+dc.addEventListener('click',draw);
+document.getElementById('drawBtn').addEventListener('click',draw);
+
+const SUIT_ICONS={
+ fire:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54 C30 46 34 40 32 32 C31 26 32 20 32 16"/><path d="M32 16 C29 13 29 9 32 7 C35 9 35 13 32 16"/><path d="M32 38 C26 36 22 38 20 42 C25 43 30 42 32 38"/><path d="M32 30 C38 28 42 30 44 34 C39 35 34 34 32 30"/></svg>',
+ water:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14 H44 C44 25 38 31 32 31 C26 31 20 25 20 14 Z"/><path d="M25 19 C28 23 36 23 39 19"/><path d="M32 31 V45"/><path d="M24 50 C24 46 28 45 32 45 C36 45 40 46 40 50"/><path d="M22 50 H42"/></svg>',
+ air:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 25 V50"/><path d="M29 47 L32 56 L35 47"/><path d="M21 25 H43"/><path d="M21 25 C19 25 19 29 21 29"/><path d="M43 25 C45 25 45 29 43 29"/><path d="M32 25 V15"/><circle cx="32" cy="12" r="2.6"/></svg>',
+ earth:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="21"/><path d="M32 19 L39.6 42.5 L19.6 28 L44.4 28 L24.4 42.5 Z"/></svg>'
+};
+document.querySelectorAll('.suit').forEach(el=>{
+  const k=[...el.classList].find(c=>SUIT_ICONS[c]);
+  const slot=el.querySelector('.el');
+  if(k&&slot) slot.innerHTML=SUIT_ICONS[k];
+});
+[['p-wands','fire','Жезлы'],['p-cups','water','Кубки'],['p-swords','air','Мечи'],['p-pent','earth','Пентакли']].forEach(([p,k,label])=>{
+  const btn=document.querySelector('.tab[data-p="'+p+'"]');
+  if(btn) btn.innerHTML=SUIT_ICONS[k]+'<span>'+label+'</span>';
+});
+</script>
+</body>
+</html>
